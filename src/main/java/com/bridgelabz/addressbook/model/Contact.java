@@ -1,8 +1,21 @@
 package com.bridgelabz.addressbook.model;
 
+import com.bridgelabz.addressbook.dto.ContactDTO;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="contacts")
 public class Contact {
 
-	private int id;
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private Integer id;
+	
 	private String name;
 	private String city;
 	private String phone;
@@ -13,19 +26,18 @@ public class Contact {
 	}
 	
 	//Parameterized Constructor
-	public Contact(int id,String name,String city,String phone,String email) {
-		this.id=id;
-		this.name=name;
-		this.city=city;
-		this.phone=phone;
-		this.email=email;
+	public Contact(ContactDTO dto) {
+		this.name=dto.getName();
+		this.city=dto.getCity();
+		this.phone=dto.getPhone();
+		this.email=dto.getEmail();
 	}
 
-	public int getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
